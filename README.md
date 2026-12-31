@@ -1,5 +1,9 @@
 # react-native-replixa
 
+<p align="center">
+  <img src="docs/banner.webp" width="100%" alt="Replixa for React Native: one inbox for every conversation">
+</p>
+
 [Replixa](https://replixa.io) in-app customer chat for React Native and Expo.
 
 This is a thin wrapper: the chat screens are the native Replixa SDKs for
