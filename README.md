@@ -7,6 +7,10 @@ This is a thin wrapper: the chat screens are the native Replixa SDKs for
 [Android](https://github.com/replixaio/replixa-android-sdk). Colours, texts and
 team photos come from your widget settings in the Replixa dashboard.
 
+<p align="center">
+  <img src="docs/demo.webp" width="320" alt="Replixa chat: welcome, typing, conversation and attachments">
+</p>
+
 ## Requirements
 
 | | Minimum |
