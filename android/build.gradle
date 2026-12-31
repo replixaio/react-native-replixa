@@ -64,7 +64,7 @@ android {
 
 dependencies {
   implementation "com.facebook.react:react-android"
-  implementation "io.replixa:replixa-android:1.0.0"
+  implementation "io.replixa:replixa-android:1.0.1"
 
   // Compose, for the sheet and push presentations. Same versions as the SDK.
   implementation platform("androidx.compose:compose-bom:2026.12.00")

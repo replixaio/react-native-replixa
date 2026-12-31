@@ -2,7 +2,7 @@
 
 // Pure functions behind the Expo config plugin.
 
-const IOS_SDK_VERSION = '1.0.0';
+const IOS_SDK_VERSION = '1.0.1';
 const IOS_DEPLOYMENT_TARGET = '16.0';
 const KOTLIN_VERSION = '2.5.0';
 const MIN_KOTLIN_VERSION = '2.4.0';

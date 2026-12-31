@@ -5,7 +5,7 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.0] - Unreleased
 
-First release, over the Replixa iOS SDK 1.0.0 and Android SDK 1.0.0.
+First release, over the Replixa iOS SDK 1.0.1 and Android SDK 1.0.1.
 
 ### Added
 

@@ -58,7 +58,7 @@ The plugin:
 Plugin options, both optional:
 
 ```json
-["react-native-replixa", { "iosSdkVersion": "1.0.0", "kotlinVersion": "2.5.0" }]
+["react-native-replixa", { "iosSdkVersion": "1.0.1", "kotlinVersion": "2.5.0" }]
 ```
 
 ## Install with React Native CLI
@@ -76,7 +76,7 @@ platform :ios, '16.0'
 
 target 'YourApp' do
   config = use_native_modules!
-  pod 'Replixa', :podspec => 'https://raw.githubusercontent.com/replixaio/replixa-ios-sdk/1.0.0/Replixa.podspec'
+  pod 'Replixa', :podspec => 'https://raw.githubusercontent.com/replixaio/replixa-ios-sdk/1.0.1/Replixa.podspec'
   # ...
 end
 ```
