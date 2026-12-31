@@ -8,9 +8,9 @@ This is a thin wrapper: the chat screens are the native Replixa SDKs for
 team photos come from your widget settings in the Replixa dashboard.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/replixaio/replixa-android-sdk/main/docs/demo.gif" width="300" alt="Replixa chat on Android">
+  <img src="https://raw.githubusercontent.com/replixaio/replixa-android-sdk/main/docs/demo.gif" width="300" height="650" alt="Replixa chat on Android">
   &nbsp;&nbsp;
-  <img src="https://raw.githubusercontent.com/replixaio/replixa-ios-sdk/main/docs/demo.gif" width="300" alt="Replixa chat on iOS">
+  <img src="https://raw.githubusercontent.com/replixaio/replixa-ios-sdk/main/docs/demo.gif" width="300" height="650" alt="Replixa chat on iOS">
 </p>
 
 ## Requirements
