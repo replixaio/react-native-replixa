@@ -32,7 +32,7 @@ describe('transforms', () => {
   it('adds the pod once, and replaces it on a version change', () => {
     const once = addReplixaPod(PODFILE);
     expect(once).toContain('use_expo_modules!\n  # @generated begin');
-    expect(once).toContain('replixa-ios-sdk/1.0.0/Replixa.podspec');
+    expect(once).toContain('replixa-ios-sdk/1.0.1/Replixa.podspec');
     expect(addReplixaPod(once)).toBe(once);
     const upgraded = addReplixaPod(once, '1.1.0');
     expect(count(upgraded, "pod 'Replixa'")).toBe(1);
