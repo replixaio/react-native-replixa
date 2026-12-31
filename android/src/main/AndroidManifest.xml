@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application>
+    <!-- openChat({ presentation: 'sheet' | 'push' }) -->
+    <activity
+      android:name="com.replixa.reactnative.ReplixaPresentationActivity"
+      android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+      android:exported="false"
+      android:theme="@style/ReplixaPresentation"
+      android:windowSoftInputMode="adjustResize" />
+
+    <provider
+      android:name="com.replixa.reactnative.ReplixaStartupProvider"
+      android:authorities="${applicationId}.replixa.rn.startup"
+      android:exported="false" />
+  </application>
+</manifest>

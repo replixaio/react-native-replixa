@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Replixa Example",
+    "slug": "react-native-replixa-example",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "io.replixa.rnexample"
+    },
+    "android": {
+      "package": "io.replixa.rnexample"
+    },
+    "plugins": ["react-native-replixa"]
+  }
+}

@@ -1,0 +1,81 @@
+buildscript {
+  def composeKotlinVersion = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : "2.5.0"
+
+  repositories {
+    google()
+    mavenCentral()
+  }
+
+  dependencies {
+    classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:${composeKotlinVersion}"
+  }
+}
+
+// The Replixa Android SDK is built with Kotlin 2.5.0. An older compiler cannot
+// read it, and React Native's default is older, so fail early with the fix.
+def replixaKotlinVersion = rootProject.ext.has("kotlinVersion") ? rootProject.ext.get("kotlinVersion") : "2.5.0"
+def (kotlinMajor, kotlinMinor) = replixaKotlinVersion.tokenize(".-").take(2)*.toInteger()
+if (kotlinMajor < 2 || (kotlinMajor == 2 && kotlinMinor < 4)) {
+  throw new GradleException(
+    "react-native-replixa needs Kotlin 2.4.0 or later (2.5.0 recommended), found ${replixaKotlinVersion}. " +
+    "See 'Android setup' in the react-native-replixa README."
+  )
+}
+
+ext.Replixa = [
+  minSdkVersion: 24
+]
+
+ext.getExtOrDefault = { prop ->
+  if (rootProject.ext.has(prop)) {
+    return rootProject.ext.get(prop)
+  }
+
+  return Replixa[prop]
+}
+
+apply plugin: "com.android.library"
+
+if (project.extensions.findByName("kotlin") == null) {
+  apply plugin: "kotlin-android"
+}
+
+apply plugin: "org.jetbrains.kotlin.plugin.compose"
+apply plugin: "com.facebook.react"
+
+android {
+  namespace "com.replixa.reactnative"
+
+  // The Replixa SDK needs API 37.2, whatever the rest of the app uses.
+  compileSdk {
+    version = release(37) {
+      minorApiLevel = 2
+    }
+  }
+
+  defaultConfig {
+    minSdkVersion Math.max(getExtOrDefault("minSdkVersion") as int, 24)
+  }
+
+  buildFeatures {
+    compose true
+  }
+}
+
+dependencies {
+  implementation "com.facebook.react:react-android"
+  implementation "io.replixa:replixa-android:1.0.0"
+
+  // Compose, for the sheet and push presentations. Same versions as the SDK.
+  implementation platform("androidx.compose:compose-bom:2026.12.00")
+  implementation "androidx.compose.runtime:runtime"
+  implementation "androidx.compose.foundation:foundation"
+  implementation "androidx.compose.ui:ui"
+  implementation "androidx.compose.animation:animation-core"
+  implementation "androidx.activity:activity-compose:1.13.1"
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0"
+
+  // The SDK brings OkHttp 5. React Native 0.88 declares okhttp-urlconnection
+  // 4.9.2, whose cookie jar calls classes that OkHttp 5 removed. Keep both on 5.
+  implementation "com.squareup.okhttp3:okhttp-urlconnection:5.5.1"
+}
