@@ -128,6 +128,47 @@ The library adds `com.squareup.okhttp3:okhttp-urlconnection:5.5.1` to your app:
 the SDK uses OkHttp 5, and the OkHttp 4 cookie jar that React Native 0.88
 declares does not run on it.
 
+## Widget key and app IDs
+
+The SDK needs your widget key, and your workspace must allow your app.
+
+### 1. Get your widget key
+
+1. Sign in to the [Replixa dashboard](https://dashboard.replixa.io).
+2. Open **Settings › Website**, then **Install guide**.
+3. Copy the value after **Your widget key**. It starts with `wk_`.
+
+The key is public: it is safe to ship in your app. It is the same key that your
+website's install code uses.
+
+### 2. Register your app
+
+1. Open **Settings › Website › Mobile apps** and select **Add app**.
+2. For iOS, choose **iOS** and enter the **Bundle ID** (`ios.bundleIdentifier` in `app.json`, or Xcode: target › General › Identity).
+3. For Android, choose **Android** and enter the **Application ID** (`android.package` in `app.json`, or `applicationId` in `android/app/build.gradle`).
+4. Select **Save changes**.
+
+Add one entry per platform: the two IDs can differ. An app that is not listed
+cannot connect.
+
+### 3. Use the key
+
+Pass it to `configure` once, when your app starts:
+
+```ts
+await Replixa.configure('wk_xxxxxxxxxxxxxxxx');
+```
+
+With Expo you can keep it in `.env` instead of the source code:
+
+```sh
+EXPO_PUBLIC_REPLIXA_WEBSITE_ID=wk_xxxxxxxxxxxxxxxx
+```
+
+```ts
+await Replixa.configure(process.env.EXPO_PUBLIC_REPLIXA_WEBSITE_ID!);
+```
+
 ## Usage
 
 ```ts
@@ -278,7 +319,9 @@ npm test && npm run typecheck && npm run lint
 npm pack --dry-run
 ```
 
-To run the example on a Mac:
+To run the example on a Mac, first add the app ID `io.replixa.rnexample` to your
+workspace's mobile apps, for both iOS and Android (see
+[Widget key and app IDs](#widget-key-and-app-ids)):
 
 ```sh
 export REPLIXA_WEBSITE_ID=wk_...
